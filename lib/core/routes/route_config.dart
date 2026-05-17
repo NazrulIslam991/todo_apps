@@ -11,6 +11,8 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => SignupScreen());
       case RouteName.forgotPasswordScreen:
         return MaterialPageRoute(builder: (_) => ForgotPasswordScreen());
+      case RouteName.navBarScreen:
+        return MaterialPageRoute(builder: (_) => NavbarScreen());
       // case RouteName.mapViewScreen:
       //   final args = routeSettings.arguments as Map<String, double>;
       //   return MaterialPageRoute(

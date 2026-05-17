@@ -144,7 +144,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                                     );
                                     // Login successful, Navigate to Home Screen
                                     Navigator.pushReplacementNamed(
-                                        context, RouteName.homeScreen);
+                                      context,
+                                      RouteName.navBarScreen,
+                                    );
                                   },
                                   onError: (error) {
                                     Utils.showToast(
