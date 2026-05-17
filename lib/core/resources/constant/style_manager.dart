@@ -4,11 +4,11 @@ import 'font_manager.dart';
 
 // Private generic text style helper
 TextStyle _getTextStyle(
-    double fontSize,
-    String fontFamily,
-    FontWeight fontWeight,
-    Color color,
-    ) {
+  double fontSize,
+  String fontFamily,
+  FontWeight fontWeight,
+  Color color,
+) {
   // 🔥 FIX: Added fontWeight here, otherwise bold/medium won't work
   return TextStyle(
     fontSize: fontSize,
@@ -60,6 +60,7 @@ TextStyle getRegularStyle16_400({
     color,
   );
 }
+
 TextStyle getRegularStyle12_400({
   double fontSize = FontSize.s12,
   required Color color,
@@ -71,6 +72,7 @@ TextStyle getRegularStyle12_400({
     color,
   );
 }
+
 TextStyle getRegularStyle14_400({
   double fontSize = FontSize.s12,
   required Color color,
@@ -108,6 +110,7 @@ TextStyle getMediumStyle18_500({
     color,
   );
 }
+
 TextStyle getMediumStyle14_500({
   double fontSize = FontSize.s14,
   required Color color,
@@ -119,6 +122,7 @@ TextStyle getMediumStyle14_500({
     color,
   );
 }
+
 TextStyle getMediumStyle12_500({
   double fontSize = FontSize.s12,
   required Color color,
@@ -130,6 +134,7 @@ TextStyle getMediumStyle12_500({
     color,
   );
 }
+
 TextStyle getMediumStyle16_500({
   double fontSize = FontSize.s16,
   required Color color,
@@ -166,6 +171,7 @@ TextStyle getSemiBoldStyle28_600({
     color,
   );
 }
+
 TextStyle getSemiBoldStyle18_600({
   double fontSize = FontSize.s18,
   required Color color,
@@ -177,6 +183,7 @@ TextStyle getSemiBoldStyle18_600({
     color,
   );
 }
+
 TextStyle getSemiBoldStyle16_600({
   double fontSize = FontSize.s16,
   required Color color,
@@ -189,9 +196,44 @@ TextStyle getSemiBoldStyle16_600({
   );
 }
 
+TextStyle getSemiBoldStyle14_600({
+  double fontSize = FontSize.s14,
+  required Color color,
+}) {
+  return _getTextStyle(
+    fontSize,
+    FontConstants.fontFamily,
+    FontWeightManager.semiBold600,
+    color,
+  );
+}
 
 // Bold text style
 TextStyle getBoldStyle({double fontSize = FontSize.s24, required Color color}) {
+  return _getTextStyle(
+    fontSize,
+    FontConstants.fontFamily,
+    FontWeightManager.bold700,
+    color,
+  );
+}
+
+TextStyle getBoldStyle26_700({
+  double fontSize = FontSize.s26,
+  required Color color,
+}) {
+  return _getTextStyle(
+    fontSize,
+    FontConstants.fontFamily,
+    FontWeightManager.bold700,
+    color,
+  );
+}
+
+TextStyle getBoldStyle32_700({
+  double fontSize = FontSize.s32,
+  required Color color,
+}) {
   return _getTextStyle(
     fontSize,
     FontConstants.fontFamily,

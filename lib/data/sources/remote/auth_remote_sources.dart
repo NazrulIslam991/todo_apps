@@ -1,110 +1,70 @@
-// import 'package:dio/dio.dart';
-// import 'package:image_picker/image_picker.dart';
-//
-// import '../../../core/network/api_clients.dart';
-// import '../../../core/network/api_end_points.dart';
-// import '../../../core/network/response_model.dart';
-// import '../../../core/resources/constant/color_manager.dart';
-// import '../../../core/resources/utils/utils.dart';
-// import '../shares_preference/shared_preference.dart';
-//
-// class AuthRemoteServices {
-//   final ApiClient apiClient;
-//   AuthRemoteServices({required this.apiClient});
-//
-//   SharedPreferenceData sharedPreferenceData = SharedPreferenceData();
-//
-//   ///************************  sign up remote source *******************************
-//   Future<ResponseModel> signUp({
-//     required String name,
-//     required String email,
-//     required String password,
-//     required XFile profile,
-//   }) async {
-//     try {
-//       FormData formData = FormData.fromMap({
-//         'name': name,
-//         'email': email,
-//         'password': password,
-//         'avatar': await MultipartFile.fromFile(
-//           profile.path,
-//           filename: profile.name,
-//         ),
-//       });
-//
-//       final response = await apiClient.postRequest(
-//         endpoints: ApiEndpoints.signUp,
-//         formData: formData,
-//       );
-//       if (response['success'] == true) {
-//         Utils.showToast(
-//           message: response['message'],
-//           backgroundColor: ColorManager.purpleShade,
-//           textColor: ColorManager.white,
-//         );
-//         return ResponseModel(isSuccess: true, message: response['message']);
-//       } else {
-//         return ResponseModel(isSuccess: false, message: response['message']);
-//       }
-//     } catch (e) {
-//       return ResponseModel(isSuccess: false, message: e.toString());
-//     }
-//   }
-//
-//   ///****************************** couch login ****************************
-//   Future<ResponseModel> logIn({
-//     required String email,
-//     required String password,
-//   }) async {
-//     try {
-//       final body = {"email": email, "password": password};
-//       final response = await apiClient.postRequest(
-//         endpoints: ApiEndpoints.login,
-//         body: body,
-//       );
-//       final String? accessToken = response["authorization"]["access_token"];
-//       final String? refreshToken = response["authorization"]["refresh_token"];
-//       final String? role = response["type"];
-//       if (accessToken != null && refreshToken != null) {
-//         await SharedPreferenceData.setToken(accessToken);
-//         await SharedPreferenceData.setRefreshToken(refreshToken);
-//         await sharedPreferenceData.setRole(role);
-//         ApiClient.headerSet(accessToken);
-//       }
-//       if (response['success'] == true) {
-//         Utils.showToast(
-//           message: response['message'],
-//           backgroundColor: ColorManager.purpleShade,
-//           textColor: ColorManager.white,
-//         );
-//         return ResponseModel(
-//           isSuccess: true,
-//           message: response['message'],
-//           data: response,
-//         );
-//       } else {
-//         return ResponseModel(isSuccess: false, message: response['message']);
-//       }
-//     } catch (e) {
-//       return ResponseModel(isSuccess: false, message: e.toString());
-//     }
-//   }
-//
-//   /// ************************* refresh token section ****************************
-//   Future<ResponseModel> reFreshToken({required String refreshToken}) async {
-//     try {
-//       final body = {"refreshToken": refreshToken};
-//       final response = await apiClient.postRequest(
-//         endpoints: ApiEndpoints.refreshToken,
-//         body: body,
-//       );
-//       if (response['success'] == true) {
-//         return ResponseModel(isSuccess: true, message: response['message']);
-//       } else {
-//         return ResponseModel(isSuccess: false, message: response['message']);
-//       }
-//     } catch (e) {
-//       return ResponseModel(isSuccess: false, message: e.toString());
-//     }
-//   }
-// }
+import 'package:firebase_auth/firebase_auth.dart';
+
+class AuthRemoteServices {
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
+
+  /// *********************** Sign Up Method ***********************
+  Future<UserCredential> signUpWithEmailAndPassword({
+    required String email,
+    required String password,
+    required String name,
+  }) async {
+    try {
+      final UserCredential userCredential = await _firebaseAuth
+          .createUserWithEmailAndPassword(email: email, password: password);
+      await userCredential.user?.updateDisplayName(name);
+      return userCredential;
+    } on FirebaseAuthException catch (e) {
+      throw _handleAuthException(e);
+    } catch (e) {
+      throw Exception("An unexpected error occurred. Please try again.");
+    }
+  }
+
+  /// *********************** Sign In Method ***********************
+  Future<UserCredential> signInWithEmailAndPassword({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final UserCredential userCredential = await _firebaseAuth
+          .signInWithEmailAndPassword(email: email, password: password);
+      return userCredential;
+    } on FirebaseAuthException catch (e) {
+      throw _handleAuthException(e);
+    } catch (e) {
+      throw Exception("An unexpected error occurred. Please try again.");
+    }
+  }
+
+  /// ***********************  Reset Password Method ***********************
+  Future<void> sendPasswordResetEmail({required String email}) async {
+    try {
+      await _firebaseAuth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (e) {
+      throw _handleAuthException(e);
+    } catch (e) {
+      throw Exception("An unexpected error occurred. Please try again.");
+    }
+  }
+
+  /// ***********************  Firebase Error Handlers ***********************
+  String _handleAuthException(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'weak-password':
+        return 'The password provided is too weak.';
+      case 'email-already-in-use':
+        return 'The account already exists for that email.';
+      case 'invalid-email':
+        return 'The email address format is invalid.';
+      case 'user-not-found':
+      case 'wrong-password':
+      case 'invalid-credential':
+        return 'Invalid email or password. Please try again.';
+      case 'user-disabled':
+        return 'This user account has been disabled.';
+      default:
+        return e.message ?? 'Authentication failed.';
+    }
+  }
+}

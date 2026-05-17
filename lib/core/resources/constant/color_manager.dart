@@ -6,7 +6,7 @@ class ColorManager {
   ColorManager._();
 
   // ===== Primary Colors =====
-  static const Color primary = Color(0xFF00136B);
+  static const Color primary = Color(0xFF6C63FF);
   static const Color primaryLight = Color(0xFFFFFFFF);
   static const Color primaryDark = Color(0xFF000000);
 
@@ -76,6 +76,7 @@ class ColorManager {
   static const Color grey300 = Color(0xFF707076);
   static const Color green700 = Color(0xFF116557);
   static const Color green100 = Color(0xFFD3F4EF);
+  static const Color green500 = Color(0xFF0EBE7F);
 
   static const Color cF1F3F5 = Color(0xFFF1F3F5);
   static const Color c1A1627 = Color(0xFF1A1627);
@@ -93,13 +94,8 @@ class ColorManager {
   static const Color mintAqua = Color(0xFFD3F4EF);
 
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [
-      Color(0xFF795FF4),
-      Color(0xFF8F6CFD),
-      Color(0xFF8E5EF3),
-    ],
+    colors: [Color(0xFF795FF4), Color(0xFF8F6CFD), Color(0xFF8E5EF3)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
-
 }

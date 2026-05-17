@@ -4,7 +4,13 @@ class AppRouter {
   static Route<dynamic> getRoute(RouteSettings routeSettings) {
     switch (routeSettings.name) {
       case RouteName.splashScreen:
-      // return MaterialPageRoute(builder: (_) => SplashScreen());
+        return MaterialPageRoute(builder: (_) => SplashScreen());
+      case RouteName.signInScreen:
+        return MaterialPageRoute(builder: (_) => SignInScreen());
+      case RouteName.signUpScreen:
+        return MaterialPageRoute(builder: (_) => SignupScreen());
+      case RouteName.forgotPasswordScreen:
+        return MaterialPageRoute(builder: (_) => ForgotPasswordScreen());
       // case RouteName.mapViewScreen:
       //   final args = routeSettings.arguments as Map<String, double>;
       //   return MaterialPageRoute(
