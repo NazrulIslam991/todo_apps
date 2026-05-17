@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,13 +33,6 @@ class _AddScreenState extends ConsumerState<AddScreen> {
     descriptionController.dispose();
     dateController.dispose();
     super.dispose();
-  }
-
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    print(FirebaseAuth.instance.currentUser);
   }
 
   @override
