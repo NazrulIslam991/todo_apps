@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:todo/core/resources/constant/style_manager.dart';
+import 'package:todo/presentaion/add/view/add_screen.dart';
+import 'package:todo/presentaion/profile/profile_screen.dart';
+import 'package:todo/presentaion/todo/view/todo_list_screen.dart';
 
 import '../../../../core/resources/constant/color_manager.dart';
 
@@ -15,21 +18,15 @@ class _NavbarScreenState extends State<NavbarScreen> {
   int _selectedScreen = 0;
 
   final List<Widget> _navigationScreen = [
-    const Center(
-      child: Text("ToDo Screen", style: TextStyle(color: Colors.white)),
-    ),
-    const Center(
-      child: Text("Add Screen", style: TextStyle(color: Colors.white)),
-    ),
-    const Center(
-      child: Text("Profile Screen", style: TextStyle(color: Colors.white)),
-    ),
+    TodoListScreen(),
+    AddScreen(),
+    ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: ColorManager.primary,
+      backgroundColor: ColorManager.white,
       extendBody: true,
       body: _navigationScreen[_selectedScreen],
 

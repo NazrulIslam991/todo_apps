@@ -10,7 +10,9 @@ class ValidationManager {
     if (value == null || value.isEmpty) {
       return "Email is required";
     }
-    final emailRegex = RegExp(r"^[a-zA-Z][a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]*@[a-zA-Z0-9]+\.[a-zA-Z]+");
+    final emailRegex = RegExp(
+      r"^[a-zA-Z][a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]*@[a-zA-Z0-9]+\.[a-zA-Z]+",
+    );
     if (!emailRegex.hasMatch(value)) {
       return "Invalid email format";
     }
@@ -61,9 +63,9 @@ class ValidationManager {
   }
 
   static String? validateConfirmPassword(
-      String? password,
-      String? confirmPassword,
-      ) {
+    String? password,
+    String? confirmPassword,
+  ) {
     if (confirmPassword == null || confirmPassword.isEmpty) {
       return "Confirm password is required";
     }
@@ -91,5 +93,12 @@ class ValidationManager {
       '*' * (name.length - 3),
     );
     return "$maskedName@$domain";
+  }
+
+  static String? validateRequired(String? value, String fieldName) {
+    if (value == null || value.trim().isEmpty) {
+      return "$fieldName is required";
+    }
+    return null;
   }
 }
